@@ -1,0 +1,29 @@
+                                           Table "public.subjects"
+     Column      |            Type             | Collation | Nullable |               Default                
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | bigint                      |           | not null | nextval('subjects_id_seq'::regclass)
+ code            | character varying(20)       |           | not null | 
+ name            | character varying(200)      |           | not null | 
+ department_id   | bigint                      |           | not null | 
+ credits         | integer                     |           | not null | 3
+ semester_number | integer                     |           | not null | 
+ subject_type    | character varying(20)       |           | not null | 
+ is_elective     | boolean                     |           | not null | false
+ is_active       | boolean                     |           | not null | true
+ created_at      | timestamp without time zone |           | not null | CURRENT_TIMESTAMP
+ updated_at      | timestamp without time zone |           | not null | CURRENT_TIMESTAMP
+ semester        | character varying(20)       |           |          | 
+ description     | text                        |           |          | 
+Indexes:
+    "subjects_pkey" PRIMARY KEY, btree (id)
+    "idx_subjects_department" btree (department_id)
+    "idx_subjects_semester" btree (semester)
+    "subjects_code_key" UNIQUE CONSTRAINT, btree (code)
+Check constraints:
+    "subjects_subject_type_check" CHECK (subject_type::text = ANY (ARRAY['THEORY'::character varying, 'LAB'::character varying, 'PRACTICAL'::character varying, 'PROJECT'::character varying]::text[]))
+Foreign-key constraints:
+    "subjects_department_id_fkey" FOREIGN KEY (department_id) REFERENCES departments(id)
+Referenced by:
+    TABLE "exam_subjects" CONSTRAINT "exam_subjects_subject_id_fkey" FOREIGN KEY (subject_id) REFERENCES subjects(id)
+    TABLE "subject_assignments" CONSTRAINT "subject_assignments_subject_id_fkey" FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+
